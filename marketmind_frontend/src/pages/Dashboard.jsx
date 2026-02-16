@@ -46,28 +46,35 @@ const Dashboard = () => {
     };
 
     return (
-        <div className="container dashboard-container">
+        <div className="container dashboard-container animate-fade-in">
             <header className="dashboard-header">
                 <h1>MarketMind</h1>
                 <nav>
-                    <Link to="/history" className="nav-link">History</Link>
-                    <button onClick={logout} className="logout-btn">Logout</button>
+                    <Link to="/history" className="nav-link">Generation History</Link>
+                    <button onClick={logout} style={{ background: 'rgba(255,255,255,0.05)', boxShadow: 'none', border: '1px solid var(--border-color)' }}>
+                        Logout
+                    </button>
                 </nav>
             </header>
 
             <div className="stats-bar">
-                <span>Welcome, {user?.username || user?.email}</span>
-                <span className="usage-badge">
-                    Used: {user?.monthly_generation_count || 0} / 20
-                </span>
+                <div>
+                    <h2 style={{ fontSize: '1.2rem', marginBottom: '0.2rem' }}>Welcome back, {user?.username || user?.email}</h2>
+                    <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>Ready to craft some high-converting copy today?</p>
+                </div>
+                <div className="usage-badge">
+                    Credits: {user?.monthly_generation_count || 0} / 20 used
+                </div>
             </div>
 
             <main className="dashboard-main">
-                <section className="generation-form-section">
-                    <h3>Generate Content</h3>
+                <section className="generation-form-section glass-card">
+                    <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <span style={{ color: 'var(--accent-primary)' }}>✦</span> Create New Campaign
+                    </h3>
                     <form onSubmit={handleSubmit} className="generation-form">
                         <div className="form-group">
-                            <label>Content Type</label>
+                            <label>Campaign Content Type</label>
                             <select name="content_type" value={formData.content_type} onChange={handleChange}>
                                 <option value="instagram">Instagram Post</option>
                                 <option value="whatsapp">WhatsApp Message</option>
@@ -81,7 +88,7 @@ const Dashboard = () => {
                             <label>Business Name</label>
                             <input
                                 name="business_name"
-                                placeholder="e.g. Acme corp"
+                                placeholder="e.g. Acme Marketing Lab"
                                 value={formData.business_name}
                                 onChange={handleChange}
                                 required
@@ -89,48 +96,51 @@ const Dashboard = () => {
                         </div>
 
                         <div className="form-group">
-                            <label>Marketing Goal</label>
+                            <label>Marketing Goal & Strategy</label>
                             <textarea
                                 name="goal"
-                                placeholder="e.g. Promote our new summer sale with 20% off"
+                                placeholder="e.g. Launching our new eco-friendly water bottle line. Focus on durability and sustainability."
                                 value={formData.goal}
                                 onChange={handleChange}
                                 required
-                                rows="3"
+                                rows="4"
                             />
                         </div>
 
                         <div className="form-group">
-                            <label>Tone</label>
+                            <label>Brand Voice</label>
                             <select name="tone" value={formData.tone} onChange={handleChange}>
-                                <option value="professional">Professional</option>
-                                <option value="friendly">Friendly</option>
-                                <option value="persuasive">Persuasive</option>
+                                <option value="professional">Professional & Authoritative</option>
+                                <option value="friendly">Friendly & Casual</option>
+                                <option value="persuasive">Persuasive & Urgent</option>
+                                <option value="creative">Creative & Playful</option>
                             </select>
                         </div>
 
-                        <button type="submit" disabled={loading} className="generate-btn">
-                            {loading ? (
-                                <span className="loading-spinner">Generating...</span>
-                            ) : 'Generate Content'}
+                        <button type="submit" disabled={loading} className="generate-btn" style={{ width: '100%', marginTop: '1rem' }}>
+                            {loading ? 'Crafting Magic...' : 'Generate Copy Now'}
                         </button>
                     </form>
-                    {error && <div className="error-message">{error}</div>}
+                    {error && <div className="error" style={{ marginTop: '1rem' }}>{error}</div>}
                 </section>
 
-                <section className="result-section">
-                    <h3>AI Response</h3>
+                <section className="result-section glass-card">
+                    <h3 style={{ marginBottom: '1.5rem' }}>AI Generated Result</h3>
                     <div className="result-card">
                         {result ? (
                             <>
                                 <pre className="result-content">{result.generated_content}</pre>
                                 <button onClick={handleCopy} className="copy-btn">
-                                    {copied ? 'Copied!' : 'Copy to Clipboard'}
+                                    {copied ? '✓ Content Copied' : '❐ Copy to Clipboard'}
                                 </button>
                             </>
                         ) : (
                             <div className="empty-state">
-                                <p>Fill out the form to generate marketing copy.</p>
+                                <div style={{ textAlign: 'center' }}>
+                                    <div style={{ fontSize: '3rem', marginBottom: '1rem', opacity: 0.3 }}>✦</div>
+                                    <p>Your generated content will appear here.</p>
+                                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Fill in the details on the left to get started.</p>
+                                </div>
                             </div>
                         )}
                     </div>

@@ -29,17 +29,45 @@ const Register = () => {
     };
 
     return (
-        <div className="container">
-            <h2>Register</h2>
-            {error && <p className="error">{error}</p>}
-            <form onSubmit={handleSubmit}>
-                <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
-                <input name="username" type="text" placeholder="Username" onChange={handleChange} />
-                <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
-                <input name="password_confirm" type="password" placeholder="Confirm Password" onChange={handleChange} required />
-                <button type="submit">Register</button>
-            </form>
-            <p>Already have an account? <Link to="/login">Login</Link></p>
+        <div className="auth-page animate-fade-in">
+            <div className="auth-card glass-card">
+                <div className="auth-header">
+                    <h1>MarketMind</h1>
+                    <p style={{ color: 'var(--text-secondary)' }}>Create your account to start generating</p>
+                </div>
+
+                {error && <p className="error">{error}</p>}
+
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Email Address</label>
+                        <input name="email" type="email" placeholder="name@company.com" onChange={handleChange} required />
+                    </div>
+
+                    <div className="form-group">
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Username</label>
+                        <input name="username" type="text" placeholder="marketing_pro" onChange={handleChange} />
+                    </div>
+
+                    <div className="form-group">
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Password</label>
+                        <input name="password" type="password" placeholder="••••••••" onChange={handleChange} required />
+                    </div>
+
+                    <div className="form-group">
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Confirm Password</label>
+                        <input name="password_confirm" type="password" placeholder="••••••••" onChange={handleChange} required />
+                    </div>
+
+                    <button type="submit" style={{ width: '100%', marginTop: '1rem' }}>
+                        Register Account
+                    </button>
+                </form>
+
+                <div className="auth-footer">
+                    <p>Already have an account? <Link to="/login">Sign In</Link></p>
+                </div>
+            </div>
         </div>
     );
 };
