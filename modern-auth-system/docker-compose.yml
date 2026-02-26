@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: auth_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: AuthDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d AuthDb" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  auth-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: auth_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=db;Database=AuthDb;Username=postgres;Password=postgres
+      - Jwt__Key=ThisIsASecretKeyForJwtAuthenticationWhichMustBeAtLeast32BytesLong!
+      - Jwt__Issuer=ModernAuthSystem
+      - Jwt__Audience=ModernAuthSystemUsers
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  user-api:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: user_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=db;Database=AuthDb;Username=postgres;Password=postgres
+      - Jwt__Key=ThisIsASecretKeyForJwtAuthenticationWhichMustBeAtLeast32BytesLong!
+      - Jwt__Issuer=ModernAuthSystem
+      - Jwt__Audience=ModernAuthSystemUsers
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: auth_gateway
+    depends_on:
+      auth-api:
+        condition: service_healthy
+      user-api:
+        condition: service_healthy
+    ports:
+      - "5000:80"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: auth_frontend
+    depends_on:
+      - gateway
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
