@@ -1,80 +1,59 @@
-# MarketMind
+# 🔐 Modern Auth System
 
-MarketMind is a full-stack application with a Django backend and a React frontend.
+Welcome! This repository houses a premium, full-stack authentication system built with a modern microservice architecture. It's designed to be robust, secure, and visually stunning.
 
-## Project Structure
+## 🌟 What's Inside?
 
-- `marketmind_backend`: Django backend API.
-- `marketmind_frontend`: React frontend application.
+This system isn't just a login page; it's a complete ecosystem designed for scalability:
 
-## Getting Started
+*   **Beautiful UI**: A high-end frontend built with React and Vanilla CSS, featuring glassmorphism, fluid animations, and a focus on user experience.
+*   **Microservices Power**: Two dedicated C# services (Auth and User) handle logic separately, ensuring the system can grow with your needs.
+*   **Secure by Design**: We use industry standards like JWT (JSON Web Tokens) for authentication and BCrypt for secure password hashing.
+*   **Ready to Deploy**: Everything is containerized with Docker, making it easy to get up and running in any environment.
 
-### Prerequisites
+## 🛠 Tech Stack
 
-- Python 3.12+
-- Node.js 18+
+We've used a powerful combination of technologies to make this happen:
 
-### Backend Setup
+*   **Frontend**: React (Vite, TypeScript) with pure Vanilla CSS for that custom, premium feel.
+*   **Backend**: C# with ASP.NET Core 8.
+*   **Database**: PostgreSQL for reliable data storage.
+*   **Gateway**: Nginx acts as our traffic controller, routing everything smoothly.
+*   **DevOps**: Docker & Docker Compose for orchestration.
 
-1.  Navigate to the backend directory:
-    ```bash
-    cd marketmind_backend
-    ```
+## 🚀 How to Run It
 
-2.  Create a virtual environment (optional but recommended):
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
+Getting the system started is simple! 
 
-3.  Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
+### The Easy Way (Docker)
 
-4.  Setup environment variables:
-    Copies the example env file.
-    ```bash
-    cp .env.example .env
-    ```
-    *Note: The default `.env` is configured for SQLite (`sqlite:///db.sqlite3`) for easy local development. Update `DATABASE_URL` if you wish to use PostgreSQL.*
+If you have Docker installed, just run:
 
-5.  Run migrations:
-    ```bash
-    python3 manage.py migrate
-    ```
+```bash
+# Give execution permission to our build script
+chmod +x build.sh
 
-6.  Start the development server:
-    ```bash
-    python3 manage.py runserver
-    ```
-    The backend API will be available at `http://localhost:8000`.
+# Run the magic script
+./build.sh
+```
 
-### Frontend Setup
+This script will take care of cleaning, building, and launching all the services for you.
 
-1.  Navigate to the frontend directory:
-    ```bash
-    cd marketmind_frontend
-    ```
+### Using the Makefile
 
-2.  Install dependencies:
-    ```bash
-    npm install
-    ```
+Alternatively, you can use the provided Makefile:
 
-3.  Start the development server:
-    ```bash
-    npm run dev
-    ```
-    The frontend application will be running at `http://localhost:5173`.
+```bash
+make up
+```
 
-## Features
+### Accessing the System
 
-- **Authentication**: User registration and login with JWT.
-- **Dashboard**: Protected route example.
-- **History**: User history page.
+Once it's running, you can find it here:
 
-## Technologies
+*   **Website**: [http://localhost:3000](http://localhost:3000)
+*   **API Gateway**: [http://localhost:5000/api](http://localhost:5000/api)
 
-- **Backend**: Django, Django REST Framework, SimpleJWT
-- **Frontend**: React, Vite, React Router, Axios, TailwindCSS (if applicable)
+---
+
+Enjoy exploring the Modern Auth System! If you have any questions, feel free to reach out.
