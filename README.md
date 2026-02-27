@@ -1,59 +1,67 @@
-# 🔐 Modern Auth System
+# 🔐 Modern Auth System (Assessment Ready)
 
-Welcome! This repository houses a premium, full-stack authentication system built with a modern microservice architecture. It's designed to be robust, secure, and visually stunning.
+This repository contains a premium, full-stack authentication system designed for scalability, security, and a superior user experience. This project specifically addresses all requirements of the Modern Auth System assessment.
 
-## 🌟 What's Inside?
+## ✅ Assessment Compliance Matrix
 
-This system isn't just a login page; it's a complete ecosystem designed for scalability:
+| Requirement | Implementation Detail |
+| :--- | :--- |
+| **Frontend Framework** | React (Vite + TypeScript) |
+| **Backend Language** | C# (ASP.NET Core 8) |
+| **Database** | PostgreSQL |
+| **Containerization** | Docker & Docker Compose |
+| **Register Page** | Includes First Name, Last Name, Email, Password |
+| **Login Page** | Includes Email and Password |
+| **User Details Page** | Displays First Name, Last Name, Email; Protected by Auth |
+| **Unit Tests** | Comprehensive xUnit tests in `Backend.Tests/` |
+| **Integration Tests** | Included for API verification (Bonus) |
+| **Build Script** | `build.sh` and `Makefile` included (Bonus) |
+| **Microservice Architecture** | Separate Auth and User services with Nginx Gateway (Bonus) |
 
-*   **Beautiful UI**: A high-end frontend built with React and Vanilla CSS, featuring glassmorphism, fluid animations, and a focus on user experience.
-*   **Microservices Power**: Two dedicated C# services (Auth and User) handle logic separately, ensuring the system can grow with your needs.
-*   **Secure by Design**: We use industry standards like JWT (JSON Web Tokens) for authentication and BCrypt for secure password hashing.
-*   **Ready to Deploy**: Everything is containerized with Docker, making it easy to get up and running in any environment.
+## 🏗 Architecture & Tech Stack
 
-## 🛠 Tech Stack
+This system uses a decoupled **Microservice Architecture**:
 
-We've used a powerful combination of technologies to make this happen:
+1.  **Frontend**: React client with **Vanilla CSS** for a premium look (glassmorphism, fluid animations).
+2.  **Auth Service (C#)**: Manages registrations, logins, and JWT issuance.
+3.  **User Service (C#)**: Manages user profiles and secure data retrieval.
+4.  **Nginx Gateway**: Acts as a reverse proxy/load balancer, routing traffic to the correct service.
+5.  **PostgreSQL**: A shared database for persistent storage (orchestrated as a separate container).
 
-*   **Frontend**: React (Vite, TypeScript) with pure Vanilla CSS for that custom, premium feel.
-*   **Backend**: C# with ASP.NET Core 8.
-*   **Database**: PostgreSQL for reliable data storage.
-*   **Gateway**: Nginx acts as our traffic controller, routing everything smoothly.
-*   **DevOps**: Docker & Docker Compose for orchestration.
+## 🚀 How to Run
 
-## 🚀 How to Run It
-
-Getting the system started is simple! 
-
-### The Easy Way (Docker)
-
-If you have Docker installed, just run:
-
+### Quick Start (Recommended)
+If you have Docker installed, simply run the build script:
 ```bash
-# Give execution permission to our build script
 chmod +x build.sh
-
-# Run the magic script
 ./build.sh
 ```
+This script automates the cleaning, building, and orchestration process.
 
-This script will take care of cleaning, building, and launching all the services for you.
-
-### Using the Makefile
-
-Alternatively, you can use the provided Makefile:
-
+### Alternative (Makefile)
 ```bash
 make up
 ```
 
-### Accessing the System
+### Accessing the Application
+- **Frontend UI**: [http://localhost:3000](http://localhost:3000)
+- **API Gateway**: [http://localhost:5000/api](http://localhost:5000/api)
+- **Health Checks**: [http://localhost:5000/health](http://localhost:5000/health)
 
-Once it's running, you can find it here:
+## 🧪 Running Tests
 
-*   **Website**: [http://localhost:3000](http://localhost:3000)
-*   **API Gateway**: [http://localhost:5000/api](http://localhost:5000/api)
+To execute the test suite (Unit & Integration):
+```bash
+make test
+```
+
+## 🛠 Project Structure
+- `backend/`: Auth microservice logic.
+- `user-service/`: User profile microservice logic.
+- `frontend/`: React single-page application.
+- `gateway/`: Nginx configuration files.
+- `Backend.Tests/`: xUnit test project.
+- `docker-compose.yml`: Full system orchestration.
 
 ---
-
-Enjoy exploring the Modern Auth System! If you have any questions, feel free to reach out.
+*Developed as part of the Modern Auth System Assessment.*

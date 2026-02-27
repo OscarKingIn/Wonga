@@ -1,3 +1,7 @@
+// Assessment: Modern Auth System
+// Tech Stack: C#, React, PostgreSQL, Docker
+// This file is the entry point for the User Microservice.
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;

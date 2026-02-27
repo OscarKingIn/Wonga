@@ -67,8 +67,21 @@ export default function Dashboard() {
                         >
                             <div className="info-icon"><UserIcon size={20} /></div>
                             <div>
-                                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '500' }}>Full Name</p>
-                                <p style={{ fontWeight: '600' }}>{user?.firstName} {user?.lastName}</p>
+                                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '500' }}>First Name</p>
+                                <p style={{ fontWeight: '600' }}>{user?.firstName}</p>
+                            </div>
+                        </motion.div>
+
+                        <motion.div
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.15 }}
+                            className="info-item"
+                        >
+                            <div className="info-icon"><UserIcon size={20} /></div>
+                            <div>
+                                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '500' }}>Last Name</p>
+                                <p style={{ fontWeight: '600' }}>{user?.lastName}</p>
                             </div>
                         </motion.div>
 
