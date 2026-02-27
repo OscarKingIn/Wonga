@@ -1,8 +1,8 @@
-# 🔐 Modern Auth System (Assessment Ready)
+#  Modern Auth System (Assessment Ready)
 
 This repository contains a premium, full-stack authentication system designed for scalability, security, and a superior user experience. This project specifically addresses all requirements of the Modern Auth System assessment.
 
-## ✅ Assessment Compliance Matrix
+##  Assessment Compliance Matrix
 
 | Requirement | Implementation Detail |
 | :--- | :--- |
@@ -18,7 +18,7 @@ This repository contains a premium, full-stack authentication system designed fo
 | **Build Script** | `build.sh` and `Makefile` included (Bonus) |
 | **Microservice Architecture** | Separate Auth and User services with Nginx Gateway (Bonus) |
 
-## 🏗 Architecture & Tech Stack
+## Architecture & Tech Stack
 
 This system uses a decoupled **Microservice Architecture**:
 
@@ -28,7 +28,7 @@ This system uses a decoupled **Microservice Architecture**:
 4.  **Nginx Gateway**: Acts as a reverse proxy/load balancer, routing traffic to the correct service.
 5.  **PostgreSQL**: A shared database for persistent storage (orchestrated as a separate container).
 
-## 🚀 How to Run
+##  How to Run
 
 ### Quick Start (Recommended)
 If you have Docker installed, simply run the build script:
@@ -48,20 +48,17 @@ make up
 - **API Gateway**: [http://localhost:5000/api](http://localhost:5000/api)
 - **Health Checks**: [http://localhost:5000/health](http://localhost:5000/health)
 
-## 🧪 Running Tests
+## Running Tests
 
 To execute the test suite (Unit & Integration):
 ```bash
 make test
 ```
 
-## 🛠 Project Structure
+##  Project Structure
 - `backend/`: Auth microservice logic.
 - `user-service/`: User profile microservice logic.
 - `frontend/`: React single-page application.
 - `gateway/`: Nginx configuration files.
 - `Backend.Tests/`: xUnit test project.
 - `docker-compose.yml`: Full system orchestration.
-
----
-*Developed as part of the Modern Auth System Assessment.*
